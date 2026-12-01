@@ -119,8 +119,8 @@ function uint8ArrayJsonToObject(array: Uint8Array): Record<string, unknown> {
     return JSON.parse(json) as Record<string, unknown>;
 }
 
-function getMementoData(memento: InternalMemento): Record<string, unknown> {
-    return '_value' in memento ? memento._value : memento.f;
+function getMementoData(memento: vscode.Memento): Record<string, unknown> {
+    return Object.fromEntries(memento.keys().map(key => [key, memento.get(key)]));
 }
 
 function undefinedToNull(k: string, v: unknown): unknown {
