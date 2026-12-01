@@ -8,6 +8,9 @@ import { defineConfig } from 'eslint/config';
 export default defineConfig(
     azExtEslintRecommendedTypeChecked,
     {
+        ignores: ['scripts/**'],
+    },
+    {
         plugins: {
             'header': eslintPluginHeader,
         },

@@ -3,7 +3,7 @@
 
 import { detailedDiff } from 'deep-object-diff';
 import * as vscode from 'vscode';
-import { InternalMemento, MementoType, outputChannel } from './constants';
+import { type InternalMemento, type MementoType, outputChannel } from './constants';
 import type { IMementoExplorerExtension } from './IMementoExplorerExtension';
 
 export class MementoFileSystemProvider implements vscode.FileSystemProvider {

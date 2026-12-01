@@ -1,18 +1,24 @@
 {
     "compilerOptions": {
-        "module": "nodenext",
-        "moduleResolution": "nodenext",
-        "target": "es2022",
-        "outDir": "out",
+        "module": "es2022",
+        "moduleResolution": "bundler",
+        "target": "ESNext",
         "lib": [
-            "es2022"
+            "ESNext",
         ],
-        "sourceMap": true,
+        "types": [
+            "node",
+        ],
+        "outDir": "out",
         "rootDir": "src",
-        "strict": true
+        "sourceMap": true,
+        "strict": true,
+        "noImplicitOverride": true,
+        "verbatimModuleSyntax": true,
     },
     "exclude": [
         "node_modules",
-        ".vscode-test"
-    ]
+        "dist",
+        ".vscode-test",
+    ],
 }

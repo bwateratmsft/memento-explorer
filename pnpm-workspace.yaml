@@ -1,0 +1,16 @@
+minimumReleaseAge: 10080 # One week in minutes
+minimumReleaseAgeExclude: []
+
+allowBuilds:
+  esbuild: true
+
+publicHoistPattern:
+  # Hoisted so the eslint config can import them without declaring them explicitly; they come from @microsoft/vscode-azext-eng.
+  # NOTE: `typescript` is deliberately NOT hoisted. The build compiler is TypeScript 7 (installed under eng's
+  # transitive `@typescript/native` alias), whose compiler API is incompatible with typescript-eslint; hoisting it
+  # under `typescript` would displace eng's TS 6 API and break linting.
+  - "*eslint*"
+  - "@typescript/native"
+
+# Normalizes Azure Artifacts feed resolutions so the lockfile stays registry-agnostic
+pnpmfile: scripts/pnpmfile.mjs

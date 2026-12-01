@@ -18,6 +18,19 @@ Upon satisfying the requirements above, simply open the command palette (<kbd>Cm
 
 Use this extension at your own risk! Manipulating an extension's `Memento` could have a wide range of unintended side effects. Do not use this unless you know what you're doing.
 
+## Contributing
+
+Building requires Node.js 24 or later and pnpm 12, installed globally without Corepack (e.g. `npm install -g pnpm`). pnpm switches itself to the version pinned in `package.json`'s `packageManager` field. Then:
+
+```shell
+pnpm install
+pnpm run build
+pnpm run lint
+pnpm run package
+```
+
+Microsoft developers can install from the internal `azcode` feed by configuring a pnpm `tokenHelper` for it, as described in [vscode-azure](https://github.com/microsoft/vscode-azure/blob/main/docs/build-and-dev.md#package-registry); `scripts/pnpmfile.mjs` detects it and keeps `pnpm-lock.yaml` registry-agnostic.
+
 ## Privacy Policy
 
 [https://xkcd.com/1998/](https://xkcd.com/1998/)
