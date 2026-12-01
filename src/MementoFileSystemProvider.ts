@@ -3,7 +3,7 @@
 
 import { detailedDiff } from 'deep-object-diff';
 import * as vscode from 'vscode';
-import { type InternalMemento, type MementoType, outputChannel } from './constants';
+import { type MementoType, outputChannel } from './constants';
 import type { IMementoExplorerExtension } from './IMementoExplorerExtension';
 
 export class MementoFileSystemProvider implements vscode.FileSystemProvider {
@@ -78,7 +78,7 @@ export class MementoFileSystemProvider implements vscode.FileSystemProvider {
     //#endregion Methods not valid for `MementoFileSystemProvider`
 }
 
-async function getMemento(uri: vscode.Uri): Promise<InternalMemento> {
+async function getMemento(uri: vscode.Uri): Promise<vscode.Memento> {
     const extensionId = uri.authority;
     const type: MementoType = <MementoType>uri.path.replace(/^\//i, '');
 
@@ -93,11 +93,11 @@ async function getMemento(uri: vscode.Uri): Promise<InternalMemento> {
 
     if (type === 'global') {
         if (extension.exports?.memento?.globalState) {
-            return <InternalMemento>extension.exports.memento.globalState;
+            return extension.exports.memento.globalState;
         }
     } else {
         if (extension.exports?.memento?.workspaceState) {
-            return <InternalMemento>extension.exports.memento.workspaceState;
+            return extension.exports.memento.workspaceState;
         }
     }
 
@@ -119,8 +119,8 @@ function uint8ArrayJsonToObject(array: Uint8Array): Record<string, unknown> {
     return JSON.parse(json) as Record<string, unknown>;
 }
 
-function getMementoData(memento: InternalMemento): Record<string, unknown> {
-    return '_value' in memento ? memento._value : memento.f;
+function getMementoData(memento: vscode.Memento): Record<string, unknown> {
+    return Object.fromEntries(memento.keys().map(key => [key, memento.get(key)]));
 }
 
 function undefinedToNull(k: string, v: unknown): unknown {
