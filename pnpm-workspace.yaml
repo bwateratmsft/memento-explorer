@@ -1,6 +1,3 @@
-minimumReleaseAge: 10080 # One week in minutes
-minimumReleaseAgeExclude: []
-
 allowBuilds:
   esbuild: true
 
