@@ -8,6 +8,3 @@ publicHoistPattern:
   # under `typescript` would displace eng's TS 6 API and break linting.
   - "*eslint*"
   - "@typescript/native"
-
-# Normalizes Azure Artifacts feed resolutions so the lockfile stays registry-agnostic
-pnpmfile: scripts/pnpmfile.mjs

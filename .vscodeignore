@@ -18,4 +18,3 @@ esbuild.meta.json
 .eslintcache
 pnpm-lock.yaml
 pnpm-workspace.yaml
-scripts/**
