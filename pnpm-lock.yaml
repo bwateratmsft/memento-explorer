@@ -198,8 +198,8 @@ importers:
         specifier: ~24
         version: 24.19.2
       '@types/vscode':
-        specifier: 1.105.0
-        version: 1.105.0
+        specifier: 1.120.0
+        version: 1.120.0
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -501,8 +501,8 @@ packages:
   '@types/node@24.19.2':
     resolution: {integrity: sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ==}
 
-  '@types/vscode@1.105.0':
-    resolution: {integrity: sha1-d0xUzbYkCa/rDLKpb3XC4G7z+Xo=}
+  '@types/vscode@1.120.0':
+    resolution: {integrity: sha1-rzbvbplSqmQ+NoJGgZfjGb6AtK4=}
 
   '@typescript-eslint/eslint-plugin@8.74.0':
     resolution: {integrity: sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==}
@@ -1429,7 +1429,7 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
-  '@types/vscode@1.105.0': {}
+  '@types/vscode@1.120.0': {}
 
   '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.15.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(typescript@7.0.2))(eslint@10.15.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(typescript@7.0.2)':
     dependencies:

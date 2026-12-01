@@ -50,13 +50,13 @@
     },
     "packageManager": "pnpm@12.23.0",
     "engines": {
-        "vscode": "^1.105.0",
+        "vscode": "^1.123.0",
         "node": ">=24.0.0"
     },
     "devDependencies": {
         "@microsoft/vscode-azext-eng": "^1.2.0",
         "@types/node": "~24",
-        "@types/vscode": "1.105.0",
+        "@types/vscode": "1.120.0",
         "esbuild": "^0.28.2"
     },
     "dependencies": {
