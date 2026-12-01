@@ -3,7 +3,7 @@
 
 /**
  * Selects the package registry for this repository and keeps `pnpm-lock.yaml` identical whether
- * dependencies resolve through public npm or the internal Azure Artifacts feed (see README.md, Contributing).
+ * dependencies resolve through public npm or the internal Azure Artifacts feed.
  */
 
 import { existsSync, readFileSync } from 'fs';
