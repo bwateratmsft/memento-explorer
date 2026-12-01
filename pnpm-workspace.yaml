@@ -2,6 +2,11 @@ allowBuilds:
   "@vscode/vsce-sign": true
   esbuild: true
 
+overrides:
+  # Security fixes for transitive dependencies (via mocha, glob, and @vscode/vsce from @microsoft/vscode-azext-eng).
+  "minimatch@>=7.0.0 <11.0.1": ^11.0.1
+  "serialize-javascript@<7.1.3": ^7.1.3
+
 publicHoistPattern:
   # Hoisted so the eslint config can import them without declaring them explicitly; they come from @microsoft/vscode-azext-eng.
   # NOTE: `typescript` is deliberately NOT hoisted. The build compiler is TypeScript 7 (installed under eng's
