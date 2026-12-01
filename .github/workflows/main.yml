@@ -18,16 +18,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      # Installs the pnpm version from package.json "packageManager"; must run before setup-node's pnpm cache step
-      - name: Using PNPM
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: Using Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      # Installs pnpm (from package.json "packageManager") and Node.js (from .nvmrc), then runs a frozen-lockfile install
+      - name: Using PNPM and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
+          cache: true
+          require-lockfile: true
 
-      - run: pnpm ci
       - run: pnpm run lint
       - run: pnpm run build
       - run: pnpm run package
