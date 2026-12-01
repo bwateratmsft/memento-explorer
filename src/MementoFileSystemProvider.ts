@@ -6,6 +6,8 @@ import * as vscode from 'vscode';
 import { type MementoType, outputChannel } from './constants';
 import type { IMementoExplorerExtension } from './IMementoExplorerExtension';
 
+let hasShownOutput = false;
+
 export class MementoFileSystemProvider implements vscode.FileSystemProvider {
     public async stat(uri: vscode.Uri): Promise<vscode.FileStat> {
         const memento = await getMemento(uri);
@@ -32,7 +34,10 @@ export class MementoFileSystemProvider implements vscode.FileSystemProvider {
         const diff = detailedDiff(oldValue, newValue);
 
         // Log some info on what we're about to do
-        outputChannel.show();
+        if (!hasShownOutput) {
+            outputChannel.show();
+            hasShownOutput = true;
+        }
         outputChannel.appendLine(vscode.l10n.t(`>>>> Attempting updates to '{0}' '{1}' memento <<<<`, uri.authority, uri.path.replace(/^\//i, '')));
         outputChannel.appendLine(JSON.stringify(diff, undefinedToNull, 4));
         outputChannel.appendLine('');
