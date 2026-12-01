@@ -1,0 +1,38 @@
+name: Node PR Lint, Build and Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Installs pnpm (from package.json "packageManager") and Node.js (from .nvmrc), then runs a frozen-lockfile install
+      - name: Using PNPM and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: true
+          require-lockfile: true
+
+      - run: pnpm run lint
+      - run: pnpm run build
+      - run: pnpm run package
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Artifacts
+          path: "*.vsix"
+          if-no-files-found: error

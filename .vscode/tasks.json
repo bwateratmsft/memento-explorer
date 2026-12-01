@@ -6,12 +6,10 @@
         {
             "label": "Watch: ESBuild",
             "type": "shell",
-            "command": "npm",
+            "command": "pnpm",
             "args": [
                 "run",
-                "build:esbuild",
-                "--",
-                "--watch"
+                "build:esbuild:watch"
             ],
             "problemMatcher": "$esbuild-watch",
             "presentation": {
@@ -25,12 +23,10 @@
         {
             "label": "Watch: Check Types",
             "type": "shell",
-            "command": "npm",
+            "command": "pnpm",
             "args": [
                 "run",
-                "build:check",
-                "--",
-                "--watch"
+                "build:check:watch"
             ],
             "problemMatcher": "$tsc-watch",
             "presentation": {

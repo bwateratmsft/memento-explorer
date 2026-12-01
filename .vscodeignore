@@ -14,3 +14,8 @@ esbuild.mjs
 eslint.config.mjs
 .vscode-test.mjs
 .nvmrc
+esbuild.meta.json
+.eslintcache
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.github/**

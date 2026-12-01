@@ -4,3 +4,5 @@ node_modules
 .vscode-test/
 *.vsix
 *.zip
+esbuild.meta.json
+.eslintcache

@@ -40,25 +40,27 @@
         ]
     },
     "scripts": {
-        "build": "npm run build:esbuild & npm run build:check",
+        "lint": "eslint --max-warnings 0 --cache",
+        "build": "pnpm run --parallel \"/^build:(esbuild|check)$/\"",
         "build:esbuild": "node esbuild.mjs",
+        "build:esbuild:watch": "pnpm run build:esbuild --watch",
         "build:check": "tsc --noEmit",
-        "package": "vsce package",
-        "lint": "eslint --max-warnings 0",
-        "test": ""
+        "build:check:watch": "pnpm run build:check --watch",
+        "package": "vsce package --no-dependencies"
+    },
+    "packageManager": "pnpm@12.23.0",
+    "engines": {
+        "vscode": "^1.123.0",
+        "node": ">=24.0.0"
     },
     "devDependencies": {
-        "@microsoft/vscode-azext-eng": "^1.1.0-alpha.1",
-        "@types/node": "22.x",
-        "@types/vscode": "1.105.0",
-        "@vscode/vsce": "*",
-        "esbuild": "*",
-        "esbuild-plugin-copy": "*"
+        "@microsoft/vscode-azext-eng": "^1.2.0",
+        "@types/node": "~24",
+        "@types/vscode": "1.120.0",
+        "@vscode/vsce": "^4.1.1",
+        "esbuild": "^0.28.2"
     },
     "dependencies": {
         "deep-object-diff": "^1.1.9"
-    },
-    "engines": {
-        "vscode": "^1.105.0"
     }
 }

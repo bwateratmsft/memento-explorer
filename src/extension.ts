@@ -3,7 +3,7 @@
 
 import * as util from 'util';
 import * as vscode from 'vscode';
-import { IMementoExplorerExtension } from './IMementoExplorerExtension';
+import type { IMementoExplorerExtension } from './IMementoExplorerExtension';
 import { MementoFileSystemProvider } from './MementoFileSystemProvider';
 import { openMemento } from './openMemento';
 
